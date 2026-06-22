@@ -1,0 +1,445 @@
+/* ============================================================
+   SISTEMA DE USUÁRIOS — style.css
+   Tema: Admin Panel · Índigo + Slate
+============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@600&display=swap');
+
+/* ── Variáveis ─────────────────────────────────────────── */
+:root {
+  --bg:           #f0f4f8;
+  --surface:      #ffffff;
+  --border:       #e2e8f0;
+  --text:         #1e293b;
+  --text-muted:   #64748b;
+  --accent:       #4f46e5;
+  --accent-hover: #4338ca;
+  --accent-bg:    #eef2ff;
+  --danger:       #dc2626;
+  --danger-hover: #b91c1c;
+  --danger-bg:    #fef2f2;
+  --danger-border:#fca5a5;
+  --radius:       10px;
+  --shadow:       0 1px 3px rgba(0,0,0,.08), 0 1px 2px -1px rgba(0,0,0,.05);
+  --shadow-lg:    0 10px 30px rgba(0,0,0,.1), 0 4px 8px rgba(0,0,0,.06);
+}
+
+/* ── Reset ─────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── Base ──────────────────────────────────────────────── */
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ── Oculta as <br> do formulário ─────────────────────── */
+form br {
+  display: none;
+}
+
+/* ============================================================
+   AUTH PAGES — index.php (login)
+============================================================ */
+
+/* .container já está no index.php */
+.container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+}
+
+/* .box já está no index.php */
+.box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow-lg);
+  padding: 2.75rem 2.25rem;
+  width: 100%;
+  max-width: 420px;
+}
+
+/* Título AUTENTICAÇÃO — efeito monospace com traço índigo */
+.box h1 {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: .22em;
+  color: var(--accent);
+  text-align: center;
+  margin-bottom: 2rem;
+  padding-bottom: 1.25rem;
+  position: relative;
+}
+
+.box h1::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 36px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+/* Texto "Não tem uma conta?" no .box */
+.box > p {
+  margin-top: 1.5rem;
+  text-align: center;
+  font-size: .875rem;
+  color: var(--text-muted);
+}
+
+/* Mensagem de erro */
+.mensagem p {
+  margin-top: 1rem;
+  padding: .75rem 1rem;
+  background: var(--danger-bg);
+  border: 1px solid var(--danger-border);
+  border-radius: var(--radius);
+  color: var(--danger);
+  font-size: .875rem;
+  font-weight: 500;
+}
+
+/* ============================================================
+   PAGE WRAPPER — páginas internas (registrar, portal, editar)
+   Adicione <div class="page-wrapper"> envolvendo o conteúdo
+============================================================ */
+
+.page-wrapper {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem;
+}
+
+h1 {
+  font-size: 1.625rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 1.5rem;
+}
+
+/* ============================================================
+   FORMULÁRIOS — inputs, labels, selects, radios
+============================================================ */
+
+label {
+  display: block;
+  font-size: .875rem;
+  font-weight: 500;
+  color: var(--text);
+  margin-bottom: .375rem;
+  margin-top: 1.25rem;
+}
+
+label:first-of-type {
+  margin-top: 0;
+}
+
+/* Labels de rádio ficam inline */
+label:has(input[type="radio"]) {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  margin-top: .5rem;
+  margin-right: 1.25rem;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+  display: block;
+  width: 100%;
+  padding: .625rem .875rem;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  font-family: inherit;
+  font-size: .9375rem;
+  color: var(--text);
+  background: var(--surface);
+  transition: border-color .15s, box-shadow .15s;
+  outline: none;
+  margin-top: .375rem;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, .14);
+}
+
+input[type="radio"] {
+  accent-color: var(--accent);
+  width: 1rem;
+  height: 1rem;
+  cursor: pointer;
+}
+
+/* Botão de submit */
+input[type="submit"] {
+  display: inline-block;
+  margin-top: 1.75rem;
+  padding: .7rem 1.5rem;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .15s, transform .1s, box-shadow .15s;
+  width: 100%;
+  letter-spacing: .01em;
+}
+
+input[type="submit"]:hover {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(79, 70, 229, .3);
+}
+
+input[type="submit"]:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+/* ============================================================
+   FORM CARD — registrar.php e editar.php
+   Envolva o <h1> e o <form> com <div class="form-card">
+============================================================ */
+
+.form-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  padding: 2.25rem 2rem;
+  max-width: 520px;
+}
+
+.form-card h1 {
+  font-size: 1.375rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+/* O submit dentro do form-card não precisa ser full-width */
+.form-card input[type="submit"] {
+  width: auto;
+}
+
+/* ============================================================
+   LINKS
+============================================================ */
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color .15s;
+}
+
+a:hover {
+  color: var(--accent-hover);
+  text-decoration: underline;
+}
+
+/* ============================================================
+   PORTAL — header e botões de ação
+============================================================ */
+
+.portal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.portal-header h1 {
+  margin-bottom: 0;
+  font-size: 1.5rem;
+}
+
+.portal-actions {
+  display: flex;
+  gap: .75rem;
+  align-items: center;
+}
+
+/* Botão estilo pill para ações do portal */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  padding: .55rem 1.1rem;
+  border-radius: var(--radius);
+  font-size: .875rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background .15s, color .15s, transform .1s;
+  border: 1.5px solid transparent;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+  color: #fff;
+  text-decoration: none;
+}
+
+.btn-outline {
+  background: var(--surface);
+  color: var(--text-muted);
+  border-color: var(--border);
+}
+
+.btn-outline:hover {
+  background: var(--bg);
+  color: var(--text);
+  text-decoration: none;
+}
+
+/* ============================================================
+   TABELA — portal.php
+============================================================ */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+
+table th {
+  background: var(--accent);
+  color: #fff;
+  font-size: .78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  padding: .9rem 1rem;
+  text-align: left;
+  white-space: nowrap;
+}
+
+table td {
+  padding: .875rem 1rem;
+  font-size: .9375rem;
+  color: var(--text);
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+table tbody tr {
+  transition: background .12s;
+}
+
+table tbody tr:hover td {
+  background: var(--accent-bg);
+}
+
+/* ── Links de ação na tabela (Editar / Deletar) ─── */
+table td a {
+  display: inline-flex;
+  align-items: center;
+  padding: .3rem .8rem;
+  border-radius: 6px;
+  font-size: .8125rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background .14s, color .14s;
+}
+
+/* Primeiro link = Editar → índigo */
+table td a:not(:last-child) {
+  background: var(--accent-bg);
+  color: var(--accent);
+  margin-right: .4rem;
+}
+
+table td a:not(:last-child):hover {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* Último link = Deletar → vermelho */
+table td a:last-child {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+table td a:last-child:hover {
+  background: var(--danger);
+  color: #fff;
+}
+
+/* ============================================================
+   HIDDEN INPUT (id no editar.php)
+============================================================ */
+input[type="hidden"] {
+  display: none;
+}
+
+/* ============================================================
+   RESPONSIVO
+============================================================ */
+@media (max-width: 768px) {
+  .page-wrapper {
+    padding: 1.5rem 1rem;
+  }
+
+  .portal-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  table th,
+  table td {
+    padding: .7rem .75rem;
+    font-size: .875rem;
+  }
+
+  .form-card {
+    padding: 1.5rem 1.25rem;
+  }
+}
